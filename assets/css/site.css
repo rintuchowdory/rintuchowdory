@@ -226,7 +226,7 @@ img { display: block; max-width: 100%; }
   margin-inline: auto;
 }
 
-section { padding: clamp(58px, 9vw, 104px) 0; }
+section { padding: clamp(58px, 9vw, 104px) 0; scroll-margin-top: 84px; }
 
 .eyebrow {
   font-family: 'Plex Mono', monospace;

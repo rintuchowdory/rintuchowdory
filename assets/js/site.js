@@ -142,6 +142,12 @@
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // Safety net: never leave content invisible if the observer misses it.
+  setTimeout(function () {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+    animateBars();
+  }, 2600);
+
   /* ---------- language bars ---------- */
   var langPanel = document.getElementById('langList');
   var animateBars = function () {
