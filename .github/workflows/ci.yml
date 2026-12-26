@@ -1,22 +1,46 @@
 name: CI
+
 on:
   pull_request:
     branches: [main]
   push:
     branches: [main]
+
+permissions:
+  contents: read
+
 jobs:
-  test-build:
+  static-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-      - name: Install dependencies
-        run: npm ci
-      - name: Lint
-        run: npm run lint
-      - name: Build static export
-        run: npm run export
+
+      - name: Verify required files exist
+        run: |
+          set -euo pipefail
+          for f in index.html .nojekyll assets/css/site.css assets/js/site.js assets/cover.jpg; do
+            test -f "$f" || { echo "::error::missing $f"; exit 1; }
+          done
+          echo "static site files present"
+
+      - name: Verify every local asset referenced by index.html exists
+        run: |
+          set -euo pipefail
+          grep -oE '(src|href)="assets/[^"]+"' index.html \
+            | sed -E 's/.*"(.*)"/\1/' \
+            | sort -u \
+            | while read -r path; do
+                test -f "$path" || { echo "::error::broken reference $path"; exit 1; }
+                echo "ok $path"
+              done
+
+      - name: Verify project screenshots referenced by README exist
+        run: |
+          set -euo pipefail
+          grep -oE '\./assets/shots/[a-z0-9-]+\.jpg' README.md \
+            | sed 's|^\./||' \
+            | sort -u \
+            | while read -r path; do
+                test -f "$path" || { echo "::error::broken reference $path"; exit 1; }
+                echo "ok $path"
+              done
