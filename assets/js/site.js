@@ -233,7 +233,11 @@
     fetch('https://api.github.com/users/' + USER)
       .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (d) {
-        if (typeof d.public_repos === 'number') setNum('repos', d.public_repos);
+        if (typeof d.public_repos !== 'number') return;
+        var el = document.querySelector('[data-src="repos"]');
+        var current = el ? parseInt(el.getAttribute('data-count'), 10) || 0 : 0;
+        // The static value counts public + private repos, so only ever raise it.
+        if (d.public_repos > current) setNum('repos', d.public_repos);
       })
       .catch(function () { /* keep static fallback */ });
 
@@ -269,4 +273,134 @@
       })
       .catch(function () { /* keep static fallback */ });
   }
+  /* ---------- scroll progress ---------- */
+  var progress = document.getElementById('progress');
+  if (progress) {
+    var setProgress = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      progress.style.transform = 'scaleX(' + Math.min(Math.max(p, 0), 1).toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', setProgress, { passive: true });
+    window.addEventListener('resize', setProgress);
+    setProgress();
+  }
+
+  /* ---------- project filters ---------- */
+  var filterBar = document.getElementById('filters');
+  var projGrid = document.getElementById('projGrid');
+  if (filterBar && projGrid) {
+    var cards = Array.prototype.slice.call(projGrid.querySelectorAll('.card'));
+    filterBar.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.filter') : null;
+      if (!btn) return;
+      var f = btn.getAttribute('data-filter');
+      filterBar.querySelectorAll('.filter').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = f === 'all' || card.getAttribute('data-cat') === f;
+        card.classList.toggle('is-hidden', !match);
+        card.classList.remove('just-in');
+        card.style.transform = '';
+        if (match) {
+          void card.offsetWidth;
+          card.style.animationDelay = shown * 45 + 'ms';
+          card.classList.add('just-in');
+          shown++;
+        }
+      });
+    });
+  }
+
+  /* ---------- subtle 3D tilt on project cards ---------- */
+  if (!reduced && window.matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('.tilt').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform =
+          'perspective(950px) rotateX(' + (-py * 5.5).toFixed(2) + 'deg) rotateY(' +
+          (px * 7).toFixed(2) + 'deg) translateY(-7px)';
+      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- recent activity feed ---------- */
+  var feed = document.getElementById('feed');
+  if (feed && window.fetch) {
+    var esc = function (str) {
+      return String(str).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    };
+    var ago = function (d) {
+      var mins = Math.round((Date.now() - d.getTime()) / 60000);
+      if (mins < 1) return 'just now';
+      if (mins < 60) return mins + ' min ago';
+      var hrs = Math.round(mins / 60);
+      if (hrs < 24) return hrs + (hrs === 1 ? ' hour ago' : ' hours ago');
+      var days = Math.round(hrs / 24);
+      if (days < 30) return days + (days === 1 ? ' day ago' : ' days ago');
+      return Math.round(days / 30) + ' months ago';
+    };
+    var describe = function (ev, repo) {
+      var safe = '<b>' + esc(repo) + '</b>';
+      var p = ev.payload || {};
+      switch (ev.type) {
+        case 'PushEvent': {
+          var n = (p.commits && p.commits.length) || p.size || 1;
+          return 'Pushed ' + n + (n === 1 ? ' commit' : ' commits') + ' to ' + safe;
+        }
+        case 'CreateEvent':
+          return 'Created ' + esc(p.ref_type || 'ref') + ' in ' + safe;
+        case 'DeleteEvent':
+          return 'Deleted ' + esc(p.ref_type || 'ref') + ' in ' + safe;
+        case 'PullRequestEvent':
+          return 'Pull request ' + esc(p.action || 'updated') + ' in ' + safe;
+        case 'PullRequestReviewEvent':
+          return 'Reviewed a pull request in ' + safe;
+        case 'IssuesEvent':
+          return 'Issue ' + esc(p.action || 'updated') + ' in ' + safe;
+        case 'IssueCommentEvent':
+          return 'Commented on an issue in ' + safe;
+        case 'WatchEvent':
+          return 'Starred ' + safe;
+        case 'ForkEvent':
+          return 'Forked ' + safe;
+        case 'ReleaseEvent':
+          return 'Published a release in ' + safe;
+        case 'PublicEvent':
+          return 'Open-sourced ' + safe;
+        case 'MemberEvent':
+          return 'Added a collaborator to ' + safe;
+        default:
+          return esc(ev.type.replace(/Event$/, '')) + ' in ' + safe;
+      }
+    };
+
+    fetch('https://api.github.com/users/' + USER + '/events/public?per_page=10')
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (events) {
+        if (!Array.isArray(events) || !events.length) return;
+        feed.innerHTML = events.slice(0, 8).map(function (ev) {
+          var repo = (ev.repo && ev.repo.name) ? ev.repo.name.split('/').pop() : 'repository';
+          return '<li class="feed-item"><span class="feed-dot"></span><div class="feed-body">' +
+            '<div class="feed-title">' + describe(ev, repo) + '</div>' +
+            '<div class="feed-meta">' + esc(repo) + ' · ' + ago(new Date(ev.created_at)) + '</div>' +
+            '</div></li>';
+        }).join('');
+      })
+      .catch(function () {
+        feed.innerHTML = '<li class="feed-item"><span class="feed-dot"></span><div class="feed-body">' +
+          '<div class="feed-title">Live events are unavailable right now.</div>' +
+          '<div class="feed-meta">see github.com/rintuchowdory for the latest</div></div></li>';
+      });
+  }
+
 })();

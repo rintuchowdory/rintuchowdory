@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Rintu Chowdory — DevOps, Cloud &amp; AI Engineering</title>
-<meta name="description" content="Rintu Chowdory — DevOps and cloud engineer. CI/CD automation, containers, observability and AI governance. Live project dashboard." />
+<meta name="description" content="Rintu Chowdory — DevOps and cloud engineer. 193 repositories, 101 live deployments. CI/CD automation, containers, observability and AI governance." />
 <meta name="theme-color" content="#05070d" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Rintu Chowdory — DevOps, Cloud & AI Engineering" />
-<meta property="og:description" content="CI/CD automation, containers, observability and AI governance. Live project dashboard." />
+<meta property="og:description" content="193 repositories, 101 live deployments. CI/CD automation, containers, observability and AI governance." />
 <meta property="og:image" content="assets/cover.jpg" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235eead4'/><text x='50' y='68' font-size='52' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23041219'>RC</text></svg>" />
 <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
@@ -17,6 +17,8 @@
 <noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <div class="bg-layer">
   <div class="blob a"></div>
@@ -35,6 +37,7 @@
   </a>
   <nav class="nav-links">
     <a href="#projects">Projects</a>
+    <a href="#activity">Activity</a>
     <a href="#stack">Stack</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -58,7 +61,7 @@
         <p class="lede">
           I build the unglamorous parts of software: the pipeline that never flakes,
           the deploy you can roll back at 2 a.m., the dashboard that tells the truth.
-          <b>DevOps and platform engineering</b>, with a sideline in
+          <b>193 repositories</b>, <b>101 live deployments</b>, and a sideline in
           <b>AI governance and internal audit</b>.
         </p>
         <div class="cta-row">
@@ -93,10 +96,26 @@
   <section id="stats" style="padding-top:0">
     <div class="wrap">
       <div class="stat-grid reveal" id="statGrid">
-        <div class="stat"><div class="num" data-count="186" data-src="repos">186</div><div class="lbl">Public repos</div></div>
-        <div class="stat"><div class="num" data-count="13" data-src="stars">13</div><div class="lbl">Stars earned</div></div>
-        <div class="stat"><div class="num" data-count="101" data-src="live">101</div><div class="lbl">Live demos</div></div>
-        <div class="stat"><div class="num" data-count="9" data-src="langs">9</div><div class="lbl">Languages</div></div>
+        <div class="stat">
+          <div class="num" data-count="193" data-src="repos">193</div>
+          <div class="lbl">Repositories</div>
+          <div class="note">public + private</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="101" data-src="live">101</div>
+          <div class="lbl">Live demos</div>
+          <div class="note">shipped to production</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="13" data-src="stars">13</div>
+          <div class="lbl">Stars earned</div>
+          <div class="note">across public repos</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-count="9" data-src="langs">9</div>
+          <div class="lbl">Languages</div>
+          <div class="note">TS · JS · Python · more</div>
+        </div>
       </div>
     </div>
   </section>
@@ -109,65 +128,202 @@
           <div class="eyebrow">Selected work</div>
           <h2>Things that actually run</h2>
         </div>
-        <p>Every card links to a live deployment. Screenshots are the real thing, captured from production.</p>
+        <p>Fifteen of them, all deployed. Every card links to the live build, and the screenshots are the real thing.</p>
       </div>
 
-      <div class="proj-grid">
+      <div class="filters reveal" id="filters" role="tablist" aria-label="Filter projects">
+        <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All <span class="cnt">15</span></button>
+        <button class="filter" data-filter="devops" role="tab" aria-selected="false">DevOps <span class="cnt">3</span></button>
+        <button class="filter" data-filter="ai" role="tab" aria-selected="false">AI <span class="cnt">4</span></button>
+        <button class="filter" data-filter="governance" role="tab" aria-selected="false">Governance <span class="cnt">2</span></button>
+        <button class="filter" data-filter="apps" role="tab" aria-selected="false">Apps <span class="cnt">4</span></button>
+        <button class="filter" data-filter="germany" role="tab" aria-selected="false">Germany <span class="cnt">2</span></button>
+      </div>
 
-        <a class="card reveal" href="https://rintuchowdory.github.io/devops-portfolio-website/" target="_blank" rel="noopener">
+      <div class="proj-grid" id="projGrid">
+
+        <a class="card reveal tilt" data-cat="devops" href="https://rintuchowdory.github.io/devops-portfolio-website/" target="_blank" rel="noopener">
           <div class="thumb"><img src="assets/shots/devops.jpg" alt="DevOps portfolio dashboard" loading="lazy" /></div>
           <div class="card-body">
+            <span class="cat">DevOps</span>
             <h3>DevOps Portfolio Platform <span class="arrow">↗</span></h3>
             <p>Live CI/CD dashboard wired to real GitHub Actions runs. FastAPI service, Docker images to GHCR, 60-second cached GitHub API.</p>
             <div class="tags"><span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">Actions</span><span class="tag">GHCR</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="https://rintu-chowdory.github.io/leadflowai/" target="_blank" rel="noopener">
+        <a class="card reveal tilt" data-cat="devops" href="https://tracker-os.pages.dev/dashboard" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/tracker.jpg" alt="TRACKER-OS terminal dashboard" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">DevOps</span>
+            <h3>TRACKER-OS <span class="arrow">↗</span></h3>
+            <p>An operating system in the browser: command palette, habits, tasks and metrics in a terminal-grade dark interface.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">Cloudflare</span><span class="tag">Vite</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="devops" href="https://rintuchowdory.github.io/gitverse/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/gitverse.jpg" alt="GitVerse dashboard" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">DevOps</span>
+            <h3>GitVerse <span class="arrow">↗</span></h3>
+            <p>Read-only GitHub dashboard for repos, commits, issues and activity. Least-privilege by design, scheduled health monitoring.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">GitHub API</span><span class="tag">Cron</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="ai" href="https://rintu-chowdory.github.io/leadflowai/" target="_blank" rel="noopener">
           <div class="thumb"><img src="assets/shots/leadflowai.jpg" alt="LeadFlowAI landing page" loading="lazy" /></div>
           <div class="card-body">
+            <span class="cat">AI</span>
             <h3>LeadFlowAI <span class="arrow">↗</span></h3>
             <p>AI lead-finder and CRM SaaS demo: persistent auth, hover menus that behave, and a full pricing flow.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">Tailwind</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="https://chowdory.github.io/motioncraft-ai/" target="_blank" rel="noopener">
+        <a class="card reveal tilt" data-cat="ai" href="https://chowdory.github.io/motioncraft-ai/" target="_blank" rel="noopener">
           <div class="thumb"><img src="assets/shots/motioncraft.jpg" alt="MotionCraft AI website" loading="lazy" /></div>
           <div class="card-body">
+            <span class="cat">AI</span>
             <h3>MotionCraft AI <span class="arrow">↗</span></h3>
             <p>German-localised AI video studio. React 19 + Vite, motion design throughout, static-first deploy pipeline.</p>
             <div class="tags"><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="https://rintuchowdory.github.io/veritas-governance-site/" target="_blank" rel="noopener">
-          <div class="thumb"><img src="assets/shots/veritas.jpg" alt="VERITAS governance site" loading="lazy" /></div>
+        <a class="card reveal tilt" data-cat="ai" href="https://rintuchowdory.github.io/bloodscan-ai/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/bloodscan.jpg" alt="BloodScan AI prototype" loading="lazy" /></div>
           <div class="card-body">
-            <h3>VERITAS <span class="arrow">↗</span></h3>
-            <p>AI governance and audit practice site: control frameworks, evidence trails and review-ready documentation.</p>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <span class="cat">AI</span>
+            <h3>BloodScan AI <span class="arrow">↗</span></h3>
+            <p>Computer-vision prototype for blood-type detection, with an explicit non-medical-device disclaimer and lab documentation.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">Prototype</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="https://rintuchowdory.github.io/recipevault/" target="_blank" rel="noopener">
+        <a class="card reveal tilt" data-cat="ai" href="https://rintuchowdory.github.io/aether-platform/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/aether.jpg" alt="AETHER platform site" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">AI</span>
+            <h3>AETHER <span class="arrow">↗</span></h3>
+            <p>Cinematic predictive-intelligence platform concept: cosmic atmospheres, AI simulation framing, editorial typography.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Motion</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="governance" href="https://rintuchowdory.github.io/veritas-governance-site/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/veritas.jpg" alt="VERITAS governance site" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">Governance</span>
+            <h3>VERITAS <span class="arrow">↗</span></h3>
+            <p>AI governance and audit practice site: control frameworks, evidence trails and review-ready documentation.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">AI Governance</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="governance" href="https://rintuchowdory.github.io/weather-app-analysis-site/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/weatheraudit.jpg" alt="Weather app security review" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">Governance</span>
+            <h3>Weather App Security Review <span class="arrow">↗</span></h3>
+            <p>Technical audit report: weighted security score, severity filters, and a remediation playbook with before/after diffs.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">Audit</span><span class="tag">CI/CD Review</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="apps" href="https://rintuchowdory.github.io/recipevault/" target="_blank" rel="noopener">
           <div class="thumb"><img src="assets/shots/recipevault.jpg" alt="RecipeVault app" loading="lazy" /></div>
           <div class="card-body">
+            <span class="cat">Apps</span>
             <h3>RecipeVault <span class="arrow">↗</span></h3>
             <p>Recipe manager with a fullscreen cook mode, step timers, chimes and a shopping list that survives reloads.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Framer</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="https://athan-green.vercel.app" target="_blank" rel="noopener">
+        <a class="card reveal tilt" data-cat="apps" href="https://athan-green.vercel.app" target="_blank" rel="noopener">
           <div class="thumb"><img src="assets/shots/athan.jpg" alt="Athan prayer app" loading="lazy" /></div>
           <div class="card-body">
+            <span class="cat">Apps</span>
             <h3>Athan <span class="arrow">↗</span></h3>
             <p>Prayer times and Quran with timezone-correct countdowns, clean cross-pausing audio and offline-friendly assets.</p>
             <div class="tags"><span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Vercel</span></div>
           </div>
         </a>
 
+        <a class="card reveal tilt" data-cat="apps" href="https://free-pdf-tools-omega.vercel.app/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/pdf.jpg" alt="Free PDF Tools" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">Apps</span>
+            <h3>Free PDF Tools <span class="arrow">↗</span></h3>
+            <p>Merge, split, compress and convert PDFs entirely in the browser. 58 unit tests, pinned deps, files never leave the device.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">Vitest</span><span class="tag">Client-side</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="apps" href="https://rintuchowdory.github.io/serene-showcase-website/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/serene.jpg" alt="Serene meditation site" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">Apps</span>
+            <h3>Serene <span class="arrow">↗</span></h3>
+            <p>Meditation product site with a working 4-4-6-2 breathing widget, expanding orb and optional WebAudio chime.</p>
+            <div class="tags"><span class="tag">React 19</span><span class="tag">Tailwind 4</span><span class="tag">WebAudio</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="germany" href="https://rintuchowdory.github.io/resume-craft-ai/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/resume.jpg" alt="ResumeAI German CV editor" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">Germany</span>
+            <h3>ResumeAI <span class="arrow">↗</span></h3>
+            <p>German CV editor with AI assistance, template gallery and live preview. Built for the DACH job market.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">AI</span><span class="tag">DACH</span></div>
+          </div>
+        </a>
+
+        <a class="card reveal tilt" data-cat="germany" href="https://rintuchowdory.github.io/behoerdenhelfer/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="assets/shots/behoerde.jpg" alt="Behördenhelfer app" loading="lazy" /></div>
+          <div class="card-body">
+            <span class="cat">Germany</span>
+            <h3>Behördenhelfer <span class="arrow">↗</span></h3>
+            <p>German bureaucracy, untangled: personalised checklists, plain-language explanations, ready-made letters and deadline tracking.</p>
+            <div class="tags"><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Civic</span></div>
+          </div>
+        </a>
+
+      </div>
+
+      <div class="more-row reveal">
+        <a class="btn btn-ghost" href="https://github.com/rintuchowdory?tab=repositories" target="_blank" rel="noopener">
+          All 193 repositories
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVITY ================= -->
+  <section id="activity">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <div class="eyebrow">Live from GitHub</div>
+          <h2>Recent activity</h2>
+        </div>
+        <p>Pulled from the public events API each time you load this page. No caching, no faking.</p>
+      </div>
+
+      <div class="panel reveal activity-panel">
+        <ul class="feed" id="feed">
+          <li class="feed-item">
+            <span class="feed-dot"></span>
+            <div class="feed-body">
+              <div class="feed-title">Loading recent events from GitHub…</div>
+              <div class="feed-meta">api.github.com</div>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -240,6 +396,7 @@
         <p>DevOps, platform engineering, automation and AI-governance work. Open to collaboration and new projects.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/rintuchowdory" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://rintu-portfolio.vercel.app/" target="_blank" rel="noopener">Portfolio</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/rintu-chowdory-67977b2a7" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="mailto:rintuchowdory@yahoo.com">Email</a>
         </div>
